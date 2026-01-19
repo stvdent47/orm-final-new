@@ -24,7 +24,7 @@ public class OpenApiConfig {
                     .title("ORM Learning Platform API")
                     .version("1.0.0")
                     .description("""
-                        REST API for the ORM Learning Platform - an educational platform 
+                        REST API for the ORM Learning Platform - an educational platform
                         for online courses built with Spring Boot and Hibernate.
                         
                         ## Features
