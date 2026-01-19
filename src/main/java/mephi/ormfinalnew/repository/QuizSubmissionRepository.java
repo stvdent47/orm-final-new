@@ -35,4 +35,9 @@ public interface QuizSubmissionRepository extends JpaRepository<QuizSubmission, 
     long countPassedByQuizId(@Param("quizId") Long quizId);
 
     List<QuizSubmission> findByStudentIdAndPassed(Long studentId, Boolean passed);
+
+    @Query("SELECT qs FROM QuizSubmission qs WHERE qs.student.id = :studentId AND qs.quiz.id = :quizId ORDER BY qs.percentage DESC LIMIT 1")
+    Optional<QuizSubmission> findBestByStudentIdAndQuizId(@Param("studentId") Long studentId, @Param("quizId") Long quizId);
+
+    long countByStudentId(Long studentId);
 }

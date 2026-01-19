@@ -24,6 +24,8 @@ public interface EnrollmentRepository extends JpaRepository<Enrollment, Long> {
 
     List<Enrollment> findByStudentIdAndStatus(Long studentId, EnrollmentStatus status);
 
+    List<Enrollment> findByCourseIdAndStatus(Long courseId, EnrollmentStatus status);
+
     @Query("SELECT e FROM Enrollment e JOIN FETCH e.student JOIN FETCH e.course WHERE e.id = :id")
     Optional<Enrollment> findByIdWithStudentAndCourse(@Param("id") Long id);
 

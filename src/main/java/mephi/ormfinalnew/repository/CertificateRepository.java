@@ -31,4 +31,6 @@ public interface CertificateRepository extends JpaRepository<Certificate, Long> 
 
     @Query("SELECT COUNT(c) FROM Certificate c WHERE c.course.id = :courseId")
     long countByCourseId(@Param("courseId") Long courseId);
+
+    long countByStudentId(Long studentId);
 }
