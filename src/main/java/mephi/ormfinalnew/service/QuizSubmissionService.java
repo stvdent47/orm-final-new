@@ -12,6 +12,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 
 @Service
@@ -73,17 +74,37 @@ public class QuizSubmissionService {
     public QuizSubmission submit(
         Long studentId,
         Long quizId,
-        Integer score,
-        Integer maxScore,
+        Map<Long, Long> answers,
         Integer timeSpentSeconds
     ) {
         Student student = studentRepository.findById(studentId)
             .orElseThrow(() -> new EntityNotFoundException("Student", studentId));
 
-        Quiz quiz = quizRepository.findById(quizId)
+        Quiz quiz = quizRepository.findByIdWithQuestionsAndOptions(quizId)
             .orElseThrow(() -> new EntityNotFoundException("Quiz", quizId));
 
-        Double percentage = maxScore > 0 ? (score.doubleValue() / maxScore) * 100 : 0.0;
+        int score = 0;
+        int maxScore = 0;
+
+        for (var question : quiz.getQuestions()) {
+            int questionPoints = question.getPoints() != null ? question.getPoints() : 1;
+            maxScore += questionPoints;
+
+            Long selectedOptionId = answers.get(question.getId());
+            if (selectedOptionId != null) {
+                boolean isCorrect = question.getOptions().stream()
+                    .filter(opt -> opt.getId().equals(selectedOptionId))
+                    .findFirst()
+                    .map(opt -> Boolean.TRUE.equals(opt.getIsCorrect()))
+                    .orElse(false);
+
+                if (isCorrect) {
+                    score += questionPoints;
+                }
+            }
+        }
+
+        Double percentage = maxScore > 0 ? (score * 100.0) / maxScore : 0.0;
         Boolean passed = quiz.getPassingScore() != null && percentage >= quiz.getPassingScore();
 
         QuizSubmission submission = QuizSubmission.builder()
