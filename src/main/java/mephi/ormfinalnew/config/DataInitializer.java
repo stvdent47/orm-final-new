@@ -761,7 +761,7 @@ public class DataInitializer implements CommandLineRunner {
 
     private void createCertificates(List<Student> students, List<Course> courses) {
         log.info("Creating certificates...");
-        certificateRepository.save(Certificate.builder().student(students.get(2)).course(courses.get(0)).certificateNumber("CERT-2024-001-HJF").issueDate(LocalDate.now().minusDays(30)).finalGrade(98.0).build());
+        certificateRepository.save(Certificate.builder().student(students.get(2)).course(courses.getFirst()).certificateNumber("CERT-2024-001-HJF").issueDate(LocalDate.now().minusDays(30)).finalGrade(98.0).build());
     }
 
     private void createCourseReviews(List<Course> courses, List<Student> students) {

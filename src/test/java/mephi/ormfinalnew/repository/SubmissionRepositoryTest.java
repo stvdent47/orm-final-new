@@ -370,7 +370,7 @@ class SubmissionRepositoryTest extends BaseH2Test {
         List<Submission> pendingList = submissionRepository.findPendingReview();
 
         assertThat(pendingList).hasSize(1);
-        assertThat(pendingList.get(0).getContent()).isEqualTo("Needs review");
+        assertThat(pendingList.getFirst().getContent()).isEqualTo("Needs review");
     }
 
     @Test

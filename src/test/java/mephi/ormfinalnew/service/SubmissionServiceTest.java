@@ -5,7 +5,6 @@ import mephi.ormfinalnew.entity.Student;
 import mephi.ormfinalnew.entity.Submission;
 import mephi.ormfinalnew.entity.enums.SubmissionStatus;
 import mephi.ormfinalnew.entity.enums.UserRole;
-import mephi.ormfinalnew.exception.BusinessRuleException;
 import mephi.ormfinalnew.exception.DuplicateEntityException;
 import mephi.ormfinalnew.exception.EntityNotFoundException;
 import mephi.ormfinalnew.repository.AssignmentRepository;
