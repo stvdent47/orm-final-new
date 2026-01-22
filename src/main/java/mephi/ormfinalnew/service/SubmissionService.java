@@ -152,6 +152,7 @@ public class SubmissionService {
         submission.setScore(score);
         submission.setFeedback(feedback);
         submission.setStatus(SubmissionStatus.GRADED);
+        submission.setGradedAt(LocalDateTime.now());
 
         return submissionRepository.save(submission);
     }

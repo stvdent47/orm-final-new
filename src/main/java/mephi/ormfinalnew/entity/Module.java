@@ -29,6 +29,7 @@ public class Module extends BaseEntity {
 
     @OneToMany(mappedBy = "module", cascade = CascadeType.ALL, fetch = FetchType.LAZY, orphanRemoval = true)
     @OrderBy("orderIndex ASC")
+    @Builder.Default
     private List<Lesson> lessons = new ArrayList<>();
 
     @OneToOne(mappedBy = "module", cascade = CascadeType.ALL, fetch = FetchType.LAZY, orphanRemoval = true)

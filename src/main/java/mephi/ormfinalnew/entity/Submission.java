@@ -41,6 +41,7 @@ public class Submission extends BaseEntity {
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
+    @Builder.Default
     private SubmissionStatus status = SubmissionStatus.SUBMITTED;
 
     @Column(name = "graded_at")
